@@ -378,11 +378,11 @@ function eventView(id) {
       <div class="acts"><button class="btn ghost" data-act="record" data-id="${e.id}">${e.record ? '記録を直す' : '記録を書く'}</button></div>
     </section>`;
 }
-// 本棚の背表紙。色は種類（1つめ）、高さは資料ごとに少しずつ変える
+// 本棚の背表紙。色はどれも同じ、高さは資料ごとに少しずつ変える
 function spine(x) {
-  const k = Math.max(0, KINDS.indexOf(kindsOf(x)[0])), on = S.f.rOpen === x.id;
+  const on = S.f.rOpen === x.id;
   const h = 176 + ([...String(x.id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 4) * 8;
-  return `<button class="spine k${k} ${on ? 'on' : ''}" style="--h:${h}px" data-act="book" data-id="${x.id}" aria-expanded="${on}"><span>${esc(x.title)}</span></button>`;
+  return `<button class="spine ${on ? 'on' : ''}" style="--h:${h}px" data-act="book" data-id="${x.id}" aria-expanded="${on}"><span>${esc(x.title)}</span></button>`;
 }
 function resourcesView() {
   const f = S.f, q = f.rq.trim().toLowerCase();
@@ -397,7 +397,7 @@ function resourcesView() {
   return `<div class="head"><div><h1>資料棚</h1><p>指導案・教材・考査などのリンクを持ち寄る棚です。背表紙を押すと、説明とリンクが開きます。</p></div><button class="btn" data-act="new" data-col="resources">資料を登録する</button></div>
     <div class="tools">${sel('rSchool', '学校', SCHOOLS, school)}${sel('rSubject', '科目', SUBJECTS)}${sel('rKind', '種類', KINDS)}
       <input type="search" placeholder="ことばで探す" data-keep="rq" data-f="rq" value="${esc(f.rq)}" aria-label="資料をことばで探す"></div>
-    ${loadingOr('resources', list.length ? `${shelfHtml}<p class="legend" aria-label="背表紙の色">${KINDS.map((k, i) => `<span><i class="k${i}"></i>${esc(k)}</span>`).join('')}</p>` : '<p class="empty">当てはまる資料はありません。</p>')}`;
+    ${loadingOr('resources', list.length ? shelfHtml : '<p class="empty">当てはまる資料はありません。</p>')}`;
 }
 
 let adminMails = [];

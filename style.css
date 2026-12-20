@@ -208,14 +208,11 @@ label.pick:has(input:checked) { background: var(--ai-soft); border-color: var(--
 .books .spine { margin-top: calc(200px - var(--h, 200px)); }
 .spine.on { transform: translateY(-10px); outline: 2px solid var(--ink); outline-offset: 1px; }
 .spine:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
-.k0 { background: #264a6e; } .k1 { background: #3d6b4a; } .k2 { background: #8a5a2b; }
-.k3 { background: #a23f2b; } .k4 { background: #5b4a7a; } .k5 { background: #5f5e5a; }
+/* 背表紙はどれも同じ色（本人 2026-12-20）。色が違うのは科目の仕切りだけ */
+.spine { background: #264a6e; }
 .grp { display: flex; align-items: flex-end; gap: 5px; }
 .book-open { margin-top: 12px; }
 .book-open .card { border-left: 4px solid var(--ai); }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--sub); margin: 4px 0 0; }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 14px; height: 14px; border-radius: 2px; display: inline-block; }
 @media (prefers-reduced-motion: reduce) { .spine { transition: none; } }
 
 /* お知らせ：折りたたみ */
